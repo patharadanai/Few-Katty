@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ด่านแรก ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background-hearts"></div>
+
+<div class="container">
+
+<div class="card fade">
+
+<h2>
+🔐 ด่านแรก
+</h2>
+
+<p class="typing">
+
+ก่อนจะเข้าไป...
+
+ขอเช็กหน่อยว่าจำวันแรกที่เราคบกันได้ไหม ❤️
+
+</p>
+
+    <img 
+        src="img/S__39370763_0.jpg"
+        class="cover">
+
+<p class="guide">
+
+👇 แตะช่องด้านล่างเพื่อเลือกวันที่
+
+</p>
+
+<input
+type="date"
+id="anniversaryDate"
+class="dateInput">
+
+<button id="checkBtn">
+
+เข้าสู่โลกของเรา ❤️
+
+</button>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+<div class="floating-guide">
+
+💖 ลองเลือกวันที่ดูสิ
+
+</div>
+
+<script>
+
+const correctDate = "2026-05-29"; // เปลี่ยนเป็นวันจริง
+
+const checkBtn = document.getElementById("checkBtn");
+
+checkBtn.addEventListener("click",()=>{
+
+const input=document.getElementById("anniversaryDate").value;
+
+const result=document.getElementById("result");
+
+const card=document.querySelector(".card");
+
+if(input===correctDate){
+
+result.innerHTML="❤️ ถูกต้อง เก่งที่สุด ❤️";
+
+result.style.color="#ff2d75";
+
+localStorage.setItem("login","success");
+
+setTimeout(()=>{
+
+window.location.href="quiz.html";
+
+},1200);
+
+}else{
+
+result.innerHTML="🥺 ยังไม่ใช่นะ ลองคิดอีกนิด";
+
+result.style.color="red";
+
+card.animate([
+
+{transform:"translateX(0px)"},
+
+{transform:"translateX(-10px)"},
+
+{transform:"translateX(10px)"},
+
+{transform:"translateX(-10px)"},
+
+{transform:"translateX(0px)"}
+
+],{
+
+duration:400
+
+});
+
+}
+
+});
+
+</script>
+
+<style>
+
+.dateInput{
+
+width:100%;
+
+padding:16px;
+
+margin-top:20px;
+
+border-radius:15px;
+
+border:2px solid #ffd1e3;
+
+font-size:18px;
+
+outline:none;
+
+background:white;
+
+}
+
+.dateInput:focus{
+
+border-color:#ff4f88;
+
+}
+
+#result{
+
+margin-top:20px;
+
+font-size:18px;
+
+font-weight:bold;
+
+min-height:30px;
+
+}
+
+</style>
+
+</body>
+
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Timeline ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+
+background:linear-gradient(180deg,#ffd6e8,#fff5fb);
+
+overflow-x:hidden;
+
+}
+
+.timeline-header{
+
+text-align:center;
+
+padding: 28px 18px 16px;
+
+}
+
+.timeline-header h1{
+
+color:#ff3d7f;
+font-size:32px;
+
+}
+
+.timeline-header p{
+
+margin-top:10px;
+color:#666;
+
+}
+
+.scroll-guide{
+
+margin-top:15px;
+font-size:15px;
+color:#ff5c93;
+
+animation:updown 1.5s infinite;
+
+}
+
+.timeline{
+
+width:100%;
+max-width:420px;
+margin:auto;
+padding:20px;
+
+}
+
+.item{
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-bottom:30px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+opacity:0;
+
+transform:translateY(50px);
+
+transition:1s;
+
+}
+
+.item.show{
+
+opacity:1;
+
+transform:none;
+
+}
+
+.item img{
+
+width:100%;
+height:auto;
+display:block;
+
+cursor:pointer;
+
+}
+
+.content{
+
+padding:20px;
+
+}
+
+.date{
+
+color:#ff4f88;
+
+font-weight:bold;
+
+margin-bottom:10px;
+
+}
+
+.title{
+
+font-size:22px;
+
+margin-bottom:10px;
+
+}
+
+.desc{
+
+line-height:1.8;
+
+color:#666;
+
+}
+
+.more{
+
+margin-top:15px;
+
+display:inline-block;
+
+padding:10px 18px;
+
+background:#ff4f88;
+
+color:white;
+
+border-radius:30px;
+
+cursor:pointer;
+
+}
+
+.popup{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.85);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+z-index:999;
+
+}
+
+.popup img{
+
+width:100%;
+
+max-width:450px;
+
+border-radius:20px;
+
+}
+
+.close{
+
+position:absolute;
+
+top:30px;
+
+right:30px;
+
+font-size:40px;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+.next{
+
+margin:40px auto;
+
+display:block;
+
+width:calc(100% - 40px);
+
+max-width:390px;
+
+padding:18px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:18px;
+
+background:#ff4f88;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+@keyframes updown{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(6px);}
+100%{transform:translateY(0);}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background-hearts"></div>
+
+<div class="timeline-header">
+
+<h1>❤️ Our Timeline ❤️</h1>
+
+<p>
+
+ทุกช่วงเวลาที่อยู่ด้วยกัน
+
+</p>
+
+<div class="scroll-guide">
+
+👇 เลื่อนลงเพื่อดูเรื่องราวของเรา
+
+</div>
+
+</div>
+
+<div class="timeline">
+
+<!-- รูปที่ 1 -->
+
+<div class="item">
+
+<img 
+        src="img/S__39370763_0.jpg" onclick="openImage(this.src)">
+
+<div class="content">
+
+<div class="date">
+
+23 พฤษภาคม 2026
+
+</div>
+
+<div class="title">
+
+💖 วันแรกที่เจอกัน
+
+</div>
+
+<div class="desc">
+
+วันแรกที่เราได้เจอกันและอยู่ด้วยกัน ทำให้ทุกวันของเค้าหลังจากนั้นมีความหมายมากขึ้น และก็เป็นวันแรกทีบี๋ซื้อดอกไม้มาให้เค้า 💐
+
+</div>
+
+<div class="more">
+
+❤️ ความทรงจำแรก
+
+</div>
+
+</div>
+
+</div>
+
+<!-- รูปที่ 2 -->
+
+<div class="item">
+
+<img src="img/S__39370773_0.jpg" onclick="openImage(this.src)">
+
+<div class="content">
+
+<div class="date">
+
+24 พฤษภาคม 2026
+
+</div>
+
+<div class="title">
+
+🍜 เดทแรก
+
+</div>
+
+<div class="desc">
+
+วันนี้ก่อนจะไปกินตี๋น้อย เค้าพาบี๋ไปทำฟันก่อน พอเสร็จแล้วก็พากลับมากินตี๋น้อย เพราะบี๋หิว 😊 ทุกอย่างมันเลยดูเป็นวันธรรมดาที่พิเศษขึ้นมาอีกวัน
+
+</div>
+
+<div class="more">
+
+📸 ดูรูปนี้สิ
+
+</div>
+
+</div>
+
+</div>
+
+<!-- รูปที่ 3 -->
+
+<div class="item">
+
+<img src="images/03.jpg" onclick="openImage(this.src)">
+
+<div class="content">
+
+<div class="date">
+
+15 มิถุนายน 2024
+
+</div>
+
+<div class="title">
+
+🌊 เที่ยวด้วยกันครั้งแรก
+
+</div>
+
+<div class="desc">
+
+ถึงจะเหนื่อย
+
+แต่ทุกช่วงเวลาที่มีเธออยู่ข้าง ๆ
+
+มันมีความสุขมากจริง ๆ
+
+</div>
+
+<div class="more">
+
+❤️ คิดถึงวันนั้น
+
+</div>
+
+</div>
+
+</div>
+
+<!-- เพิ่มได้เรื่อย ๆ -->
+
+</div>
+
+<button class="next" onclick="goNext()">
+
+ไปดูรูปทั้งหมดกัน ❤️
+
+</button>
+
+<div class="popup" id="popup">
+
+<div class="close" onclick="closeImage()">
+
+×
+
+</div>
+
+<img id="popupImg">
+
+</div>
+<script>
+
+// ===============================
+// Scroll Animation
+// ===============================
+
+const items = document.querySelectorAll(".item");
+
+function revealCards(){
+
+    const trigger = window.innerHeight * 0.85;
+
+    items.forEach(card=>{
+
+        const top = card.getBoundingClientRect().top;
+
+        if(top < trigger){
+
+            card.classList.add("show");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll",revealCards);
+
+revealCards();
+
+
+// ===============================
+// Popup Image
+// ===============================
+
+const popup = document.getElementById("popup");
+const popupImg = document.getElementById("popupImg");
+
+function openImage(src){
+
+    popup.style.display="flex";
+
+    popupImg.src=src;
+
+    document.body.style.overflow="hidden";
+
+}
+
+function closeImage(){
+
+    popup.style.display="none";
+
+    document.body.style.overflow="auto";
+
+}
+
+popup.addEventListener("click",(e)=>{
+
+    if(e.target===popup){
+
+        closeImage();
+
+    }
+
+});
+
+
+// ===============================
+// Typewriter Effect
+// ===============================
+
+const desc = document.querySelector(".timeline-header p");
+
+if(desc){
+
+    const txt = desc.innerText;
+
+    desc.innerHTML="";
+
+    let i=0;
+
+    function typing(){
+
+        if(i<txt.length){
+
+            desc.innerHTML+=txt.charAt(i);
+
+            i++;
+
+            setTimeout(typing,45);
+
+        }
+
+    }
+
+    typing();
+
+}
+// ===============================
+// Floating Hearts Effect
+// ===============================
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.innerHTML="❤️";
+
+    heart.style.position="fixed";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=window.innerHeight+"px";
+    heart.style.fontSize=(18+Math.random()*18)+"px";
+    heart.style.pointerEvents="none";
+    heart.style.zIndex="999";
+
+    document.body.appendChild(heart);
+
+    const duration=4000+Math.random()*2000;
+
+    heart.animate([
+
+        {
+            transform:"translateY(0px) rotate(0deg)",
+            opacity:1
+        },
+
+        {
+            transform:"translateY(-120vh) rotate(360deg)",
+            opacity:0
+        }
+
+    ],{
+
+        duration:duration,
+        easing:"linear"
+
+    });
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },duration);
+
+}
+
+setInterval(createHeart,800);
+
+
+// ===============================
+// Scroll Progress
+// ===============================
+
+const progress=document.createElement("div");
+
+progress.style.position="fixed";
+progress.style.top="0";
+progress.style.left="0";
+progress.style.height="5px";
+progress.style.width="0%";
+progress.style.background="#ff4f88";
+progress.style.zIndex="9999";
+
+document.body.appendChild(progress);
+
+window.addEventListener("scroll",()=>{
+
+    const scrollTop=window.scrollY;
+
+    const height=document.documentElement.scrollHeight-window.innerHeight;
+
+    const percent=(scrollTop/height)*100;
+
+    progress.style.width=percent+"%";
+
+});
+
+
+// ===============================
+// Save Scroll Position
+// ===============================
+
+window.addEventListener("beforeunload",()=>{
+
+    localStorage.setItem(
+
+        "timelineScroll",
+
+        window.scrollY
+
+    );
+
+});
+
+window.addEventListener("load",()=>{
+
+    const pos=localStorage.getItem("timelineScroll");
+
+    if(pos){
+
+        window.scrollTo({
+
+            top:parseInt(pos),
+
+            behavior:"instant"
+
+        });
+
+    }
+
+});
+
+
+// ===============================
+// Next Button
+// ===============================
+
+function goNext(){
+
+    localStorage.setItem(
+
+        "timeline",
+
+        "success"
+
+    );
+
+    window.location.href="gallery.html";
+
+}
+
+
+// ===============================
+// Easter Egg
+// ===============================
+
+let clickCount=0;
+
+document.querySelector(".timeline-header h1").onclick=()=>{
+
+    clickCount++;
+
+    if(clickCount==5){
+
+        alert("❤️ เก่งจัง หาความลับเจอแล้ว ❤️");
+
+        clickCount=0;
+
+    }
+
+};
+
+
+// ===============================
+// Console
+// ===============================
+
+console.log("Timeline Loaded ❤️");
+// ===============================
+// Welcome Message
+// ===============================
+
+setTimeout(()=>{
+
+    const guide=document.createElement("div");
+
+    guide.innerHTML="💖 แตะรูปเพื่อดูภาพเต็มจอ แล้วเลื่อนลงต่อได้เลย";
+
+    guide.style.position="fixed";
+    guide.style.bottom="20px";
+    guide.style.left="50%";
+    guide.style.transform="translateX(-50%)";
+    guide.style.background="rgba(255,255,255,.95)";
+    guide.style.padding="12px 20px";
+    guide.style.borderRadius="30px";
+    guide.style.boxShadow="0 10px 20px rgba(0,0,0,.15)";
+    guide.style.color="#ff4f88";
+    guide.style.fontSize="15px";
+    guide.style.zIndex="9999";
+    guide.style.transition=".5s";
+
+    document.body.appendChild(guide);
+
+    setTimeout(()=>{
+
+        guide.style.opacity="0";
+
+        setTimeout(()=>{
+
+            guide.remove();
+
+        },500);
+
+    },5000);
+
+},1000);
+
+
+// ===============================
+// End
+// ===============================
+
+</script>
+
+</body>
+
+</html>

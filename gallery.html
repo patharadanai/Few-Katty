@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+
+background:linear-gradient(180deg,#ffd6e8,#fff6fb);
+
+overflow-x:hidden;
+
+}
+
+.header{
+
+text-align:center;
+
+padding:35px 20px;
+
+}
+
+.header h1{
+
+color:#ff3d7f;
+
+font-size:34px;
+
+}
+
+.header p{
+
+margin-top:10px;
+
+color:#666;
+
+}
+
+.guide{
+
+margin-top:15px;
+
+color:#ff4f88;
+
+animation:float 1.5s infinite;
+
+}
+
+.gallery{
+
+width:95%;
+
+max-width:430px;
+
+margin:auto;
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:15px;
+
+padding-bottom:100px;
+
+}
+
+.photo{
+
+position:relative;
+
+border-radius:18px;
+
+overflow:hidden;
+
+background:white;
+
+box-shadow:0 8px 18px rgba(0,0,0,.12);
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.photo:hover{
+
+transform:scale(1.03);
+
+}
+
+.photo img{
+
+width:100%;
+
+display:block;
+
+}
+
+.caption{
+
+padding:12px;
+
+font-size:15px;
+
+color:#555;
+
+text-align:center;
+
+}
+
+.popup{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.88);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+z-index:999;
+
+}
+
+.popup-content{
+
+max-width:430px;
+
+width:100%;
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.popup-content img{
+
+width:100%;
+
+display:block;
+
+}
+
+.popup-text{
+
+padding:18px;
+
+text-align:center;
+
+line-height:1.8;
+
+}
+
+.close{
+
+position:absolute;
+
+top:25px;
+
+right:25px;
+
+font-size:40px;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+.nextBtn{
+
+position:fixed;
+
+bottom:20px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:90%;
+
+max-width:420px;
+
+padding:18px;
+
+border:none;
+
+border-radius:18px;
+
+background:#ff4f88;
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:0 10px 25px rgba(0,0,0,.18);
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+
+50%{transform:translateY(8px);}
+
+100%{transform:translateY(0);}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background-hearts"></div>
+
+<div class="header">
+
+<h1>📸 ความทรงจำของเรา</h1>
+
+<p>
+
+ทุกภาพมีเรื่องราวของมัน
+
+</p>
+
+<div class="guide">
+
+👇 กดดูรูปได้นะ
+
+</div>
+
+</div>
+
+<div class="gallery">
+    <!-- รูปที่ 1 -->
+
+<div class="photo" onclick="openPhoto(
+'img/S__39370773_0.jpg',
+'❤️',''
+)">
+
+<img src="img/S__39370773_0.jpg">
+
+<div class="caption">
+
+❤️
+
+</div>
+
+</div>
+
+
+<!-- รูปที่ 2 -->
+
+<div class="photo" onclick="openPhoto(
+'img/S__39370764_0.jpg',
+'💗',''
+)">
+
+<img src="img/S__39370764_0.jpg">
+
+<div class="caption">
+
+💗
+
+</div>
+
+</div>
+
+
+<!-- รูปที่ 3 -->
+
+<div class="photo" onclick="openPhoto(
+'img/S__39370774_0.jpg',
+'💝',''
+)">
+
+<img src="img/S__39370774_0.jpg">
+
+<div class="caption">
+
+💝
+
+</div>
+
+</div>
+
+
+<!-- รูปที่ 4 -->
+
+<div class="photo" onclick="openPhoto(
+'img/S__39370761_0.jpg',
+'💖',''
+)">
+
+<img src="img/S__39370761_0.jpg">
+
+
+<div class="caption">
+
+💖
+
+</div>
+
+</div>
+
+
+<!-- รูปที่ 5 -->
+
+<div class="photo" onclick="openPhoto(
+'img/S__39370776_0.jpg',
+'😍',''
+)">
+
+<img src="img/S__39370776_0.jpg">
+
+<div class="caption">
+
+😍
+
+</div>
+
+</div>
+
+
+<!-- รูปที่ 6 -->
+
+<div class="photo" onclick="openPhoto(
+'img/S__39370758_0.jpg',
+'💕',''
+)">
+
+<img src="img/S__39370758_0.jpg">
+
+<div class="caption">
+
+💕
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Popup -->
+
+<div class="popup" id="popup">
+
+<div class="close" onclick="closePhoto()">
+
+×
+
+</div>
+
+<div class="popup-content">
+
+<img id="popupImage">
+
+<div class="popup-text">
+
+<h2 id="popupTitle"></h2>
+
+<p id="popupDesc"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="nextBtn" onclick="goNext()">
+
+💌 ไปอ่านข้อความสุดท้าย
+
+</button>
+
+<script>
+
+// ===============================
+// Popup
+// ===============================
+
+const popup = document.getElementById("popup");
+const popupImage = document.getElementById("popupImage");
+const popupTitle = document.getElementById("popupTitle");
+const popupDesc = document.getElementById("popupDesc");
+
+function openPhoto(img,title,desc){
+
+    popup.style.display="flex";
+
+    popupImage.src=img;
+
+    popupTitle.innerHTML=title;
+
+    popupDesc.innerHTML=desc;
+
+    document.body.style.overflow="hidden";
+
+}
+
+function closePhoto(){
+
+    popup.style.display="none";
+
+    document.body.style.overflow="auto";
+
+}
+
+popup.addEventListener("click",(e)=>{
+
+    if(e.target===popup){
+
+        closePhoto();
+
+    }
+
+});
+
+
+// ===============================
+// Scroll Animation
+// ===============================
+
+const photos=document.querySelectorAll(".photo");
+
+const observer=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.style.opacity="1";
+            entry.target.style.transform="translateY(0)";
+
+        }
+
+    });
+
+},{threshold:.2});
+
+photos.forEach(photo=>{
+
+    photo.style.opacity="0";
+    photo.style.transform="translateY(40px)";
+    photo.style.transition=".7s";
+
+    observer.observe(photo);
+
+});
+
+
+// ===============================
+// Floating Hearts
+// ===============================
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.innerHTML="❤️";
+
+    heart.style.position="fixed";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=window.innerHeight+"px";
+    heart.style.fontSize=(18+Math.random()*16)+"px";
+    heart.style.pointerEvents="none";
+    heart.style.zIndex="999";
+
+    document.body.appendChild(heart);
+
+    heart.animate([
+
+        {
+            transform:"translateY(0)",
+            opacity:1
+        },
+
+        {
+            transform:"translateY(-120vh)",
+            opacity:0
+        }
+
+    ],{
+
+        duration:5000,
+        easing:"linear"
+
+    });
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },5000);
+
+}
+
+setInterval(createHeart,900);
+
+// ===============================
+// Progress Bar
+// ===============================
+
+const progress = document.createElement("div");
+
+progress.style.position = "fixed";
+progress.style.top = "0";
+progress.style.left = "0";
+progress.style.height = "4px";
+progress.style.width = "0%";
+progress.style.background = "#ff4f88";
+progress.style.zIndex = "9999";
+
+document.body.appendChild(progress);
+
+window.addEventListener("scroll",()=>{
+
+    const scrollTop = window.scrollY;
+
+    const docHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const percent = (scrollTop/docHeight)*100;
+
+    progress.style.width = percent + "%";
+
+});
+
+
+// ===============================
+// Save Scroll Position
+// ===============================
+
+window.addEventListener("beforeunload",()=>{
+
+    localStorage.setItem(
+        "galleryScroll",
+        window.scrollY
+    );
+
+});
+
+window.addEventListener("load",()=>{
+
+    const pos = localStorage.getItem("galleryScroll");
+
+    if(pos){
+
+        window.scrollTo({
+            top:parseInt(pos),
+            behavior:"instant"
+        });
+
+    }
+
+});
+
+
+// ===============================
+// Next Page
+// ===============================
+
+function goNext(){
+
+    localStorage.setItem(
+        "gallery",
+        "success"
+    );
+
+    window.location.href = "ending.html";
+
+}
+
+
+// ===============================
+// Floating Guide
+// ===============================
+
+setTimeout(()=>{
+
+    const guide = document.createElement("div");
+
+    guide.innerHTML =
+    "💖 แตะรูปเพื่ออ่านความทรงจำของเรา";
+
+    guide.style.position="fixed";
+    guide.style.bottom="90px";
+    guide.style.left="50%";
+    guide.style.transform="translateX(-50%)";
+    guide.style.background="rgba(255,255,255,.95)";
+    guide.style.padding="12px 18px";
+    guide.style.borderRadius="30px";
+    guide.style.boxShadow="0 8px 20px rgba(0,0,0,.15)";
+    guide.style.color="#ff4f88";
+    guide.style.fontSize="14px";
+    guide.style.zIndex="9999";
+
+    document.body.appendChild(guide);
+
+    setTimeout(()=>{
+
+        guide.style.transition=".5s";
+        guide.style.opacity="0";
+
+        setTimeout(()=>{
+
+            guide.remove();
+
+        },500);
+
+    },5000);
+
+},1000);
+
+
+// ===============================
+// Easter Egg
+// ===============================
+
+let tapCount = 0;
+
+document.querySelector(".header h1").addEventListener("click",()=>{
+
+    tapCount++;
+
+    if(tapCount===5){
+
+        alert("❤️ เซอร์ไพรส์! รักเธอที่สุด ❤️");
+
+        tapCount=0;
+
+    }
+
+});
+
+
+// ===============================
+// Console
+// ===============================
+
+console.log("Gallery Loaded ❤️");
+
+</script>
+
+</body>
+
+</html>

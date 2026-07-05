@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<div class="flower-wrap">
+    <img src="img/flower-Photoroom.png" class="flower" alt="Flower Bouquet">
+</div>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Anniversary ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kanit',sans-serif;
+}
+
+body{
+
+background:linear-gradient(180deg,#ffd6e8,#fff8fc);
+
+overflow:hidden;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+height:100vh;
+
+}
+
+.container{
+
+width:100%;
+max-width:430px;
+
+padding:20px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:25px;
+
+padding:30px;
+
+text-align:center;
+
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+h1{
+
+color:#ff4f88;
+
+font-size:32px;
+
+margin-bottom:15px;
+
+}
+
+.subtitle{
+
+color:#666;
+
+margin-bottom:25px;
+
+line-height:1.7;
+
+}
+
+.guide{
+
+color:#ff4f88;
+
+margin-top:15px;
+
+animation:float 1.6s infinite;
+
+}
+
+.envelope{
+
+width:220px;
+
+height:140px;
+
+margin:35px auto;
+
+background:#ff6fa3;
+
+border-radius:10px;
+
+position:relative;
+
+cursor:pointer;
+
+transition:.5s;
+
+}
+
+.envelope:hover{
+
+transform:scale(1.05);
+
+}
+
+.envelope::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:0;
+
+height:0;
+
+border-left:110px solid transparent;
+
+border-right:110px solid transparent;
+
+border-top:70px solid #ff8db7;
+
+}
+
+.letter{
+
+display:none;
+
+margin-top:25px;
+
+padding:20px;
+
+border-radius:20px;
+
+background:#fff5fa;
+
+line-height:2;
+
+color:#555;
+
+text-align:left;
+
+max-height:320px;
+
+overflow:auto;
+
+}
+
+.counter{
+
+margin-top:25px;
+
+font-size:20px;
+
+font-weight:bold;
+
+color:#ff4f88;
+
+}
+
+.restart{
+
+margin-top:30px;
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:15px;
+
+background:#ff4f88;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+display:none;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(6px);}
+100%{transform:translateY(0);}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background-hearts"></div>
+
+<div class="container">
+
+<div class="card">
+
+<h1>
+
+💌 ถึงน้องแคตตี้
+
+</h1>
+
+<p class="subtitle">
+
+มีอะไรหลายอย่างที่อยากบอก
+
+ทั้งหมดอยู่ในจดหมายฉบับนี้ ❤️
+
+</p>
+
+<div class="guide">
+
+👇 แตะซองจดหมายเพื่อเปิด
+
+</div>
+
+<div
+
+class="envelope"
+
+onclick="openLetter()">
+
+</div>
+
+<div
+
+class="letter"
+
+id="letter">
+
+<p id="typingText">
+
+</p>
+
+</div>
+
+<div
+
+class="counter"
+
+id="counter">
+
+</div>
+
+<button
+
+class="restart"
+
+id="restart"
+
+onclick="restartStory()">
+
+🔄 ดูเรื่องราวทั้งหมดอีกครั้ง
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+// ===============================
+// วันที่เริ่มคบกัน
+// เปลี่ยนเป็นวันจริงของคุณ
+// รูปแบบ: ปี, เดือน-1, วัน
+// ตัวอย่าง 12 มีนาคม 2024
+// ===============================
+
+const anniversaryDate = new Date(2026,4,29);
+
+
+// ===============================
+// ข้อความในจดหมาย
+// ===============================
+
+const letterMessage = `
+
+ถึงน้องแคตตี้ ❤️
+
+ขอบคุณที่เข้ามาเป็นส่วนหนึ่งในชีวิตเค้านะ
+
+ตั้งแต่วันที่เราได้รู้จักกัน
+ทุกวันของเค้าก็เต็มไปด้วยรอยยิ้ม
+
+ขอบคุณที่อยู่ด้วยกัน
+ขอบคุณที่คอยรับฟัง
+ขอบคุณที่คอยเข้าใจกันเสมอ
+
+ไม่ว่าข้างหน้าจะเป็นยังไง
+
+เค้าอยากจับมือบี๋
+เดินไปด้วยกันทุกวัน
+
+สุขสันต์วันครบรอบนะ ❤️
+
+รักบี๋นะครับ
+🤍
+
+`;
+
+
+let index = 0;
+
+
+// ===============================
+// เปิดจดหมาย
+// ===============================
+
+function openLetter(){
+
+    const envelope = document.querySelector(".envelope");
+
+    const letter = document.getElementById("letter");
+
+    envelope.style.transform="scale(.9) rotateX(180deg)";
+    envelope.style.opacity=".2";
+
+    setTimeout(()=>{
+
+        envelope.style.display="none";
+
+        letter.style.display="block";
+
+        typeLetter();
+
+        updateCounter();
+
+        document.getElementById("restart").style.display="block";
+
+    },700);
+
+}
+
+
+// ===============================
+// Typewriter
+// ===============================
+
+function typeLetter(){
+
+    const target=document.getElementById("typingText");
+
+    target.innerHTML="";
+
+    index=0;
+
+    function typing(){
+
+        if(index<letterMessage.length){
+
+            target.innerHTML+=letterMessage.charAt(index);
+
+            index++;
+
+            setTimeout(typing,35);
+
+        }
+
+    }
+
+    typing();
+
+}
+
+// ===============================
+// Countdown
+// ===============================
+
+function updateCounter(){
+
+    function update(){
+
+        const now = new Date();
+
+        const diff = now - anniversaryDate;
+
+        const days = Math.floor(diff / (1000*60*60*24));
+
+        const hours = Math.floor(
+            (diff % (1000*60*60*24))
+            /(1000*60*60)
+        );
+
+        const minutes = Math.floor(
+            (diff % (1000*60*60))
+            /(1000*60)
+        );
+
+        document.getElementById("counter").innerHTML =
+
+        "❤️ เราอยู่ด้วยกันมาแล้ว<br><br>" +
+
+        "<span style='font-size:34px;color:#ff4f88;'>"
+
+        + days +
+
+        "</span><br>วัน<br><br>" +
+
+        hours + " ชั่วโมง "
+
+        + minutes + " นาที";
+
+    }
+
+    update();
+
+    setInterval(update,60000);
+
+}
+
+
+// ===============================
+// Floating Hearts
+// ===============================
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.innerHTML="💖";
+
+    heart.style.position="fixed";
+
+    heart.style.left=Math.random()*window.innerWidth+"px";
+
+    heart.style.top=window.innerHeight+"px";
+
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+
+    heart.style.pointerEvents="none";
+
+    heart.style.zIndex="9999";
+
+    document.body.appendChild(heart);
+
+    heart.animate([
+
+        {
+
+            transform:"translateY(0) scale(.8)",
+
+            opacity:1
+
+        },
+
+        {
+
+            transform:"translateY(-120vh) scale(1.4)",
+
+            opacity:0
+
+        }
+
+    ],{
+
+        duration:4500+Math.random()*2000,
+
+        easing:"linear"
+
+    });
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },6500);
+
+}
+
+setInterval(createHeart,700);
+
+
+// ===============================
+// Mini Celebration
+// ===============================
+
+function celebrate(){
+
+    for(let i=0;i<80;i++){
+
+        const conf=document.createElement("div");
+
+        conf.innerHTML="✨";
+
+        conf.style.position="fixed";
+
+        conf.style.left=Math.random()*window.innerWidth+"px";
+
+        conf.style.top="-30px";
+
+        conf.style.fontSize=(12+Math.random()*20)+"px";
+
+        conf.style.pointerEvents="none";
+
+        conf.style.zIndex="9999";
+
+        document.body.appendChild(conf);
+
+        conf.animate([
+
+            {
+
+                transform:"translateY(0)",
+
+                opacity:1
+
+            },
+
+            {
+
+                transform:"translateY(120vh) rotate(720deg)",
+
+                opacity:0
+
+            }
+
+        ],{
+
+            duration:3000+Math.random()*2000,
+
+            easing:"linear"
+
+        });
+
+        setTimeout(()=>{
+
+            conf.remove();
+
+        },5000);
+
+    }
+
+}
+
+
+// ===============================
+// เรียกฉลองหลังเปิดจดหมาย
+// ===============================
+
+const originalOpen = openLetter;
+
+openLetter = function(){
+
+    originalOpen();
+
+    celebrate();
+
+};
+
+// ===============================
+// เริ่มดูใหม่
+// ===============================
+
+function restartStory(){
+
+    if(confirm("เริ่มดูเรื่องราวของเราใหม่อีกครั้งไหม ❤️")){
+
+        localStorage.clear();
+
+        window.location.href="index.html";
+
+    }
+
+}
+
+
+// ===============================
+// ข้อความแนะนำท้ายหน้า
+// ===============================
+
+setTimeout(()=>{
+
+    const guide=document.createElement("div");
+
+    guide.innerHTML="💖 ขอบคุณที่อยู่ด้วยกันนะ รักบี๋เสมอ ❤️";
+
+    guide.style.position="fixed";
+    guide.style.bottom="20px";
+    guide.style.left="50%";
+    guide.style.transform="translateX(-50%)";
+
+    guide.style.background="rgba(255,255,255,.95)";
+    guide.style.padding="12px 20px";
+    guide.style.borderRadius="30px";
+
+    guide.style.boxShadow="0 10px 25px rgba(0,0,0,.15)";
+
+    guide.style.color="#ff4f88";
+
+    guide.style.fontSize="14px";
+
+    guide.style.zIndex="9999";
+
+    document.body.appendChild(guide);
+
+},2000);
+
+
+// ===============================
+// Easter Egg
+// ===============================
+
+let heartClick = 0;
+
+document.querySelector("h1").addEventListener("click",()=>{
+
+    heartClick++;
+
+    if(heartClick>=7){
+
+        alert("❤️ ไม่ว่าจะกี่ปี เราก็ยังเลือกเธอเสมอ ❤️");
+
+        heartClick=0;
+
+    }
+
+});
+
+
+// ===============================
+// Console
+// ===============================
+
+console.log("Happy Anniversary ❤️");
+
+</script>
+
+</body>
+
+</html>
